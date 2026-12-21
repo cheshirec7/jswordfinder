@@ -10,3 +10,6 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Live-site backups made by deploy.ps1
+backup/

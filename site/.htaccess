@@ -1,5 +1,14 @@
 # JSWordfinder is a static site: no PHP handler needed.
 
+# Send plain http:// to https:// (the service worker and offline mode need HTTPS).
+# The X-Forwarded-Proto check prevents a loop if a proxy in front terminates TLS.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
 # Correct type for the web app manifest
 <Files "manifest.json">
     ForceType application/manifest+json
