@@ -1,0 +1,29 @@
+# JSWordfinder is a static site: no PHP handler needed.
+
+# Correct type for the web app manifest
+<Files "manifest.json">
+    ForceType application/manifest+json
+</Files>
+
+<IfModule mod_headers.c>
+    # Files with fixed names that change on deploy: always revalidate.
+    # sw.js in particular must never be cached long, or updates stall.
+    <FilesMatch "^(index\.html|sw\.js|wordfinder\.js|engine\.js|search-worker\.js|styles\.css|manifest\.json)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+
+    # Word lists rarely change. The service worker caches them too;
+    # bump WORDLIST_CACHE in sw.js whenever they do.
+    <FilesMatch "^wl_[0-9]+\.js$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+
+    # Icons
+    <FilesMatch "\.(png|ico|svg)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
